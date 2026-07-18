@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validator Username — DFA | Sistem Informasi Akademik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Sistem Informasi Akademik</div>
+  <h1>Validator Username<br>berbasis Deterministic Finite Automaton</h1>
+  <p class="sub">Setiap karakter yang diketik dikirim ke backend Flask dan dijalankan satu langkah pada mesin DFA. Diagram di bawah menyala mengikuti state yang sedang aktif.</p>
+
+  <div class="panel">
+    <label for="usernameInput">MASUKKAN USERNAME</label>
+    <input type="text" id="usernameInput" placeholder="contoh: mahasiswa01" autocomplete="off" spellcheck="false">
+    <div class="verdict">
+      <span class="badge idle" id="badge">MENUNGGU INPUT</span>
+      <span class="reason" id="reason">Ketik username untuk mulai menjalankan mesin.</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Diagram Transisi State</h2>
+    <svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--line)"/>
+        </marker>
+      </defs>
+
+      <path class="edge" id="edge-q0-q1" d="M85,90 L150,90" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="117" y="80">huruf</text>
+
+      <path class="edge" id="edge-q1-q2" d="M195,90 L260,90" marker-end="url(#arrow)"/>
+      <path class="edge" id="edge-q2-q3" d="M305,90 L370,90" marker-end="url(#arrow)"/>
+      <path class="edge" id="edge-q3-q4" d="M415,90 L480,90" marker-end="url(#arrow)"/>
+      <path class="edge" id="edge-q4-q5" d="M525,90 L590,90" marker-end="url(#arrow)"/>
+      <path class="edge" id="edge-q5-q6" d="M635,90 L700,90" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="252" y="80">huruf / angka / _</text>
+
+      <path class="edge" id="edge-q6-q6" d="M715,68 C700,20 760,20 745,68" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="730" y="18">huruf / angka / _</text>
+
+      <path class="edge trap-edge" id="edge-q0-trap" d="M62,110 C62,170 200,210 355,222" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="140" y="175">selain huruf</text>
+
+      <path class="edge trap-edge" id="edge-qn-trap" d="M170,110 L370,215" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="290" y="165">q1..q6: karakter tidak diizinkan</text>
+
+      <path class="edge trap-edge" id="edge-trap-trap" d="M370,245 C340,270 440,270 410,245" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="390" y="278">apa saja</text>
+
+      <g class="node" id="node-q0"><circle cx="62" cy="90" r="26"/><text x="62" y="90">q0</text></g>
+      <g class="node" id="node-q1"><circle cx="172" cy="90" r="26"/><text x="172" y="90">q1</text></g>
+      <g class="node" id="node-q2"><circle cx="282" cy="90" r="26"/><text x="282" y="90">q2</text></g>
+      <g class="node" id="node-q3"><circle cx="392" cy="90" r="26"/><text x="392" y="90">q3</text></g>
+      <g class="node" id="node-q4"><circle cx="502" cy="90" r="26"/><text x="502" y="90">q4</text></g>
+      <g class="node" id="node-q5"><circle cx="612" cy="90" r="26"/><text x="612" y="90">q5</text></g>
+      <g class="node" id="node-q6">
+        <circle cx="722" cy="90" r="26"/>
+        <circle cx="722" cy="90" r="20" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="722" y="90">q6</text>
+      </g>
+      <g class="node trap" id="node-trap"><circle cx="390" cy="235" r="26"/><text x="390" y="235">trap</text></g>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <h2>Jejak Eksekusi (Trace)</h2>
+    <div id="traceWrap">
+      <p class="empty-note">Belum ada karakter diproses.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Aturan Bahasa</h2>
+    <ul class="rules">
+      <li>Diawali <b>huruf</b> (a–z / A–Z)</li>
+      <li>Boleh mengandung <b>angka</b> (0–9)</li>
+      <li>Boleh mengandung <b>underscore</b> (_)</li>
+      <li>Panjang minimal <b>6 karakter</b></li>
+      <li>Karakter selain huruf/angka/underscore langsung menuju state <b>trap</b> (ditolak)</li>
+    </ul>
+  </div>
+
+  <p class="footer-note">q0–q6 · trap — DFA validasi username, Teori Bahasa dan Otomata</p>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
